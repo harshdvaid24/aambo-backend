@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import mongoose from 'mongoose';
 import { AuthRequest } from '../middleware/auth';
 import FamilyTree from '../models/FamilyTree';
 import FamilyMember from '../models/FamilyMember';
@@ -96,7 +97,7 @@ export const createFamilyTree = async (req: AuthRequest, res: Response): Promise
     });
 
     // Update member with tree ID
-    member.familyTreeId = tree._id;
+    member.familyTreeId = tree._id as mongoose.Types.ObjectId;
     await member.save();
 
     res.status(201).json({
